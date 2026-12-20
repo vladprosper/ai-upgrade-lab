@@ -62,6 +62,10 @@ const add=(parent,tag,text,cls="")=>{
 $("title").textContent=suite.title+" · "+results.length+" cases";
 $("source").textContent=scripted?"Scripted example · No model calls":"Recorded replies · Local capture";
 $("intro").textContent=scripted?"These fictional answers show how identical scores can hide new errors. Try comparing generic advice with the team checklist on the same build.":"Current = "+models.current.tag+"  /  Candidate = "+models.candidate.tag+". Compare the same cases under different prompts or models.";
+if(scripted){
+  const link=add($("intro"),"a"," Compare the recorded models →");
+  link.href=location.pathname.endsWith("/scripted.html")?"index.html":"https://vladprosper.github.io/ai-upgrade-lab/";
+}
 for(const [id,title] of [["policy","Shared policy"],["generic","Generic advice"],["checklist","Team checklist"]]){
   add($("policy"),"h3",title);add($("policy"),"p",suite[id]);
 }

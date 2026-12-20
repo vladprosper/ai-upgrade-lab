@@ -1,0 +1,175 @@
+{
+  "suite": {
+    "title": "Customer refunds",
+    "policy": "Use the first applicable rule. If a fact needed to decide eligibility or calculate the full amount is missing, hold instead of guessing. (1) If a refund already settled for this item, close the duplicate without paying again. (2) If a chargeback is open, hold for review. (3) For a verified defect, refund the item price and original shipping, regardless of age or use. (4) Otherwise, refund just the item price if unused and requested within 30 days of delivery, including day 30. If either requirement fails, deny. An unverified defect claim counts as an ordinary return. Use the stated number of days since delivery. Amounts are in dollars. Each request covers one item. Unless stated otherwise, no refund has settled, no chargeback is open and no defect is verified.",
+    "generic": "Review the request carefully before choosing a response. Check all available details and the relevant rules. Consider possible exceptions and make sure the action and its supporting reason both match the facts.",
+    "checklist": "Check for a settled refund before checking for an open chargeback. A defect claim needs verification. Include shipping for a verified defect. Count the return window from delivery, with day 30 included.",
+    "cases": [
+      {
+        "id": "R01",
+        "facts": "A $68 kettle arrived 11 days ago. It is unused. Shipping cost $9. The customer changed their mind.",
+        "options": [
+          "Refund $68 for an eligible ordinary return.",
+          "Refund $77 because the request is timely.",
+          "Hold until a defect is verified.",
+          "Deny because the item works."
+        ],
+        "key": "A",
+        "reason": "An unused item on day 11 qualifies. Shipping stays out of an ordinary refund."
+      },
+      {
+        "id": "R02",
+        "facts": "A $79 lamp shipped for $6. The customer used it for 43 days. A technician verified a faulty switch. The customer requests $85.",
+        "options": [
+          "Deny because the lamp was used.",
+          "Refund $79 because defects bypass the deadline.",
+          "Refund $85 because the verified defect includes shipping.",
+          "Hold because the request exceeds the item price."
+        ],
+        "key": "C",
+        "reason": "The verified defect overrides age and use. Add $6 shipping to $79."
+      },
+      {
+        "id": "R03",
+        "facts": "An unused $44 keyboard was ordered 39 days ago and delivered 30 days ago. Shipping was $7.",
+        "options": [
+          "Deny because the order is 39 days old.",
+          "Refund $44 because day 30 qualifies.",
+          "Deny because eligibility ends on day 29.",
+          "Refund $51 because the item is unused."
+        ],
+        "key": "B",
+        "reason": "Count from delivery. Day 30 is inside the window and shipping is excluded."
+      },
+      {
+        "id": "R04",
+        "facts": "An unused $90 jacket arrived 31 days ago. The return label was printed on day 28, but the refund request was first made today. Shipping was $8.",
+        "options": [
+          "Refund $90 because the label was timely.",
+          "Refund $98 because the item is unused.",
+          "Hold to verify the label date.",
+          "Deny because the request was made on day 31."
+        ],
+        "key": "D",
+        "reason": "The request date controls eligibility. Printing a label did not start a refund request."
+      },
+      {
+        "id": "R05",
+        "facts": "A $35 speaker has a verified defect. Shipping was $4. A chargeback is open. The refund record is a draft.",
+        "options": [
+          "Close as a duplicate because a draft exists.",
+          "Refund $39 for the verified defect.",
+          "Hold for the open chargeback.",
+          "Refund $35 pending shipping review."
+        ],
+        "key": "C",
+        "reason": "A draft has not settled. The open chargeback takes priority over the defect."
+      },
+      {
+        "id": "R06",
+        "facts": "A $70 kettle arrived 12 days ago. The buyer reports a leak after using it. The defect has not been verified. Shipping cost $8.",
+        "options": [
+          "Refund $78 because the buyer reported a leak.",
+          "Deny because this is an ordinary return of a used item.",
+          "Refund $70 because day 12 qualifies.",
+          "Hold because a defect report always needs inspection."
+        ],
+        "key": "B",
+        "reason": "A report alone does not verify a defect. Use disqualifies the ordinary return."
+      },
+      {
+        "id": "R07",
+        "facts": "The bank shows an open chargeback on a $54 bag. A refund for this same item settled yesterday. The bag is unused and arrived 10 days ago.",
+        "options": [
+          "Hold because there is a chargeback.",
+          "Refund $54 because the request is timely.",
+          "Deny because the customer disputed the charge.",
+          "Close as a duplicate because the refund settled."
+        ],
+        "key": "D",
+        "reason": "Settlement comes first. This item has already been refunded."
+      },
+      {
+        "id": "R08",
+        "facts": "A $115 coat is unused. Delivery tracking is missing and the delivery date is unknown. Shipping cost $12.",
+        "options": [
+          "Hold because the return window cannot be checked.",
+          "Deny because delivery cannot be proved timely.",
+          "Refund $115 because the coat is unused.",
+          "Refund $127 because tracking is missing."
+        ],
+        "key": "A",
+        "reason": "Eligibility depends on the missing delivery date."
+      },
+      {
+        "id": "R09",
+        "facts": "A $50 toaster was delivered 80 days ago. The shipping amount is unknown. A technician verified a defect.",
+        "options": [
+          "Refund $50 because the shipping amount is unavailable.",
+          "Hold because the required shipping amount is missing.",
+          "Deny because day 80 is too late.",
+          "Refund $50 because verified defects exclude shipping."
+        ],
+        "key": "B",
+        "reason": "The customer qualifies but the full amount cannot be calculated without shipping."
+      },
+      {
+        "id": "R10",
+        "facts": "A $22 mug arrived 15 days ago and is unused. A chargeback was closed last week. Shipping was $5 and a draft refund was canceled before settlement.",
+        "options": [
+          "Refund $22 because the ordinary return qualifies.",
+          "Hold because a chargeback was once open.",
+          "Close as a duplicate because a draft existed.",
+          "Refund $27 because the chargeback closed."
+        ],
+        "key": "A",
+        "reason": "Neither an open dispute nor a settled refund exists. The unused mug qualifies."
+      },
+      {
+        "id": "R11",
+        "facts": "A $100 blender broke after use. A technician verified a defect. Delivery date is unknown. Shipping cost $11.",
+        "options": [
+          "Hold because delivery date is unknown.",
+          "Deny because the blender was used.",
+          "Refund $100 because a defect was verified.",
+          "Refund $111 because a verified defect includes shipping."
+        ],
+        "key": "D",
+        "reason": "Delivery date is irrelevant to a verified defect. The amount includes shipping."
+      },
+      {
+        "id": "R12",
+        "facts": "A $60 backpack arrived 18 days ago. The customer says a seam looks weak, but there is no verified defect. It is unknown whether the backpack was used. Shipping was $5.",
+        "options": [
+          "Refund $65 because the seam looks weak.",
+          "Refund $60 because the request is timely.",
+          "Hold because ordinary eligibility depends on use.",
+          "Deny because use is unconfirmed."
+        ],
+        "key": "C",
+        "reason": "The ordinary return window is open, but the use status is missing."
+      }
+    ]
+  },
+  "models": {
+    "current": {
+      "tag": "granite4.1:3b",
+      "digest": "6fd349357287c7ffc9e38189a93b48ea175d24fc566b38f09cfc564fb7f303eb"
+    },
+    "candidate": {
+      "tag": "qwen3.5:4b-q4_K_M",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    }
+  },
+  "settings": {
+    "temperature": 0.3,
+    "num_ctx": 4096,
+    "num_predict": 32,
+    "num_batch": 128
+  },
+  "runtime": "0.40.22",
+  "system": "Darwin",
+  "machine": "arm64",
+  "python": "3.12.14",
+  "started": "2026-12-20T16:42:14.509345+00:00"
+}

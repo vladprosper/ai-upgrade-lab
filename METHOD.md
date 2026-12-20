@@ -1,5 +1,7 @@
 # How the comparison works
 
+[Recorded results and vote table](RESULTS.md) · [Interactive comparison](https://vladprosper.github.io/ai-upgrade-lab/) · [Scripted example](https://vladprosper.github.io/ai-upgrade-lab/scripted.html)
+
 ## Decide what must survive
 
 Specify the current build, candidate build and prompt used in production before running the test. Decide which mistakes matter. A duplicate refund and an unnecessary manual review each cost one point in this exercise, but you may treat one as a release blocker. Keep those decisions separate from the score.
@@ -29,14 +31,15 @@ Three attempts count as **one decision**. Trim surrounding whitespace and upperc
 | Pass | Pass | Both pass |
 | Miss | Miss | Both miss |
 
-The net change is gains minus losses. Two wrong decisions can differ, just as two passes can hide inconsistent attempts. Read the three replies on each side. In the scripted example, R07 changes from D, A, D to A, A, D. Only one vote flips. That is enough to turn a pass into a miss. Twelve cases cannot establish a general ranking or a safe deployment threshold.
+The recorded dashboard labels cases by who passed. A pass by the second model alone is a gain, and a pass by the first alone is a loss. When comparing two prompts on one model, First and Second follow the selectors from left to right or top to bottom. The net change is gains minus losses. Two wrong decisions can differ, just as two passes can hide inconsistent attempts. Read the three replies on each side. In the scripted example, R07 changes from D, A, D to A, A, D. Only one vote flips. That is enough to turn a pass into a miss. Twelve cases cannot establish a general ranking or a safe deployment threshold.
 
 ## Inspect the files
 
+- [examples/recorded](examples/recorded) contains the actual synthetic refund capture. Use `python3 lab.py recorded` to recompute the published comparison. The recorded view uses the fixed model names and walkthrough for this sample. Other runs use a general-purpose report.
 - [example.json](example.json) contains fictional replies. Each string holds three letters in attempt order. [lab.py](lab.py) expands these and uses the same scorer as a captured run.
 - A capture creates a new directory with `run.json` (suite, builds, runtime and generation settings), `answers.jsonl` (one reply per line) and a `complete` count after validation. The completion marker checks completeness, not authenticity. Preserve the source revision and original files for any reported result.
 - The HTML report embeds the cases, expected answers and replies. Keep it local for personal runs. The repository ignores `runs/`. GitHub Pages serves only `docs/`.
-- To regenerate the public files from the fixture, run `python3 figure.py` and `python3 lab.py demo --out runs/check.html`. Review the latter before replacing `docs/index.html`. The tests compare the shipped page with a fresh build. Never copy a personal run into the public directory.
+- Run `python3 publish.py` to regenerate the two pages and recorded chart locally. It checks the approved capture against fixed file digests and accepts no private run path. Run `python3 figure.py` for the separate [scripted illustration](examples/changes.svg). Run the tests before committing. Never copy your own run into the public directories.
 
 ## Bring another workflow
 

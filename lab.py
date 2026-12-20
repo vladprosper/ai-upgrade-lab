@@ -1,4 +1,4 @@
-"""Open a scripted example or score a completed local run."""
+"""Replay the recorded comparison, scripted demo or a completed local run."""
 import argparse
 import json
 from pathlib import Path
@@ -37,7 +37,7 @@ def replay(folder):
     return manifest, rows
 
 
-def report(manifest, rows, scripted):
+def report(manifest, rows, scripted, *, published=False):
     suite = manifest["suite"]
     results = score(suite, rows)
     comparisons = {a: {b: compare(results, a, b) for b in CELLS} for a in CELLS}
@@ -45,22 +45,27 @@ def report(manifest, rows, scripted):
                 models=manifest.get("models"), scripted=scripted, repeats=REPEATS)
     # No dynamic HTML. The only substitution is a script-safe JSON data block.
     encoded = json.dumps(data, ensure_ascii=True, allow_nan=False).replace("<", r"\u003c")
-    page = (ROOT / "template.html").read_text(encoding="utf-8")
+    template = "recorded.html" if published else "template.html"
+    page = (ROOT / template).read_text(encoding="utf-8")
     return page.replace("/*DATA*/", encoded), results
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", help="demo or path to a completed capture directory")
+    parser.add_argument("run", help="recorded, demo or path to a completed capture directory")
     parser.add_argument("--out", type=Path, help="Write a new HTML file")
     args = parser.parse_args()
     scripted = args.run == "demo"
-    folder = ROOT / "runs" if scripted else Path(args.run)
-    path = args.out or folder / ("demo.html" if scripted else "report.html")
+    recorded = args.run == "recorded"
+    folder = ROOT / "runs" if scripted or recorded else Path(args.run)
+    path = args.out or folder / (args.run + ".html" if scripted or recorded else "report.html")
     try:
-        manifest, rows = demo() if scripted else replay(folder)
-        page, results = report(manifest, rows, scripted)
+        manifest, rows = demo() if scripted else replay(ROOT / "examples/recorded" if recorded else folder)
+        page, results = report(manifest, rows, scripted, published=recorded)
         print("Scripted example" if scripted else "Recorded replies", "·", manifest["suite"]["title"])
+        if not scripted:
+            for role, model in manifest["models"].items():
+                print(role.title(), "=", model["tag"])
         for cell in CELLS:
             decisions = [r["decisions"][cell] for r in results]
             print(f'{LABELS[cell]:30} {sum(d["passed"] for d in decisions):2}/{len(results)}'

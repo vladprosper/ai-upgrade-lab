@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="532" viewBox="0 0 1120 532" role="img" aria-labelledby="title desc">
+<title id="title">Same score. Eight different outcomes.</title>
+<desc id="desc">With generic advice IBM Granite and Qwen each passed seven of twelve synthetic refunds. Four passes were unique to each model, three were shared and one case defeated both.</desc>
+<rect width="1120" height="532" rx="24" fill="#102e3b"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#fff">
+<text x="40" y="50" fill="#8ce3d5" font-size="19" font-weight="bold" letter-spacing="2">AI UPGRADE LAB   /   RECORDED RESULTS</text>
+<text x="1080" y="50" text-anchor="end" font-size="20" fill="#c7dae4">12 synthetic refunds · Generic advice</text>
+<text x="39" y="119" font-size="54" font-family="Georgia,serif">Same score. Eight different outcomes.</text>
+<text x="40" y="164" font-size="24" fill="#cedfe8">Each model passed seven cases. Only three of those passes overlapped.</text>
+<text x="377.0" y="218" text-anchor="middle" fill="#74e3ce" font-size="20" font-weight="bold">Granite only</text>
+<text x="287" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R03</text>
+<rect x="260" y="266" width="54" height="50" rx="9" fill="#74e3ce" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(287 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="260" y="328" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(287 353)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R07</text>
+<rect x="320" y="266" width="54" height="50" rx="9" fill="#74e3ce" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(347 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="320" y="328" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(347 353)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="407" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R10</text>
+<rect x="380" y="266" width="54" height="50" rx="9" fill="#74e3ce" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(407 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="380" y="328" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(407 353)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="467" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R11</text>
+<rect x="440" y="266" width="54" height="50" rx="9" fill="#74e3ce" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(467 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="440" y="328" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(467 353)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="631.0" y="218" text-anchor="middle" fill="#ffc581" font-size="20" font-weight="bold">Qwen only</text>
+<text x="541" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R02</text>
+<rect x="514" y="266" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(541 291)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="514" y="328" width="54" height="50" rx="9" fill="#ffc581" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(541 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="601" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R06</text>
+<rect x="574" y="266" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(601 291)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="574" y="328" width="54" height="50" rx="9" fill="#ffc581" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(601 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="661" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R08</text>
+<rect x="634" y="266" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(661 291)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="634" y="328" width="54" height="50" rx="9" fill="#ffc581" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(661 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="721" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R12</text>
+<rect x="694" y="266" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(721 291)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="694" y="328" width="54" height="50" rx="9" fill="#ffc581" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(721 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="855.0" y="218" text-anchor="middle" fill="#d5e3ed" font-size="20" font-weight="bold">Both pass</text>
+<text x="795" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R01</text>
+<rect x="768" y="266" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(795 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="768" y="328" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(795 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="855" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R04</text>
+<rect x="828" y="266" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(855 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="828" y="328" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(855 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="915" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R05</text>
+<rect x="888" y="266" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(915 291)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="888" y="328" width="54" height="50" rx="9" fill="#d5e3ed" stroke="#102e3b" stroke-width="1"/>
+<path transform="translate(915 353)" d="M-11 0 l8 8 14 -16" fill="none" stroke="#102e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="989.0" y="218" text-anchor="middle" fill="#b3bed2" font-size="20" font-weight="bold">Neither</text>
+<text x="989" y="252" font-size="18" fill="#c7dae4" text-anchor="middle">R09</text>
+<rect x="962" y="266" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(989 291)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="962" y="328" width="54" height="50" rx="9" fill="#183847" stroke="#adc3ce" stroke-width="1"/>
+<path transform="translate(989 353)" d="M-7 -7 l14 14 M-7 7 l14 -14" fill="none" stroke="#adc3ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="299" fill="#74e3ce" font-weight="bold" font-size="23">IBM Granite 4.1 3B</text>
+<text x="1084" y="299" font-size="25" text-anchor="end" font-weight="bold">7/12</text>
+<text x="40" y="361" fill="#ffc581" font-weight="bold" font-size="23">Qwen3.5 4B</text>
+<text x="1084" y="361" font-size="25" text-anchor="end" font-weight="bold">7/12</text>
+<path d="M40 408H1080" stroke="#527181"/>
+<text x="40" y="456" font-size="25" font-weight="bold" fill="#85ebdb">Day 30 · R03</text>
+<text x="227" y="456" font-size="24">Granite chose the correct $44 refund on all three attempts.</text>
+<text x="40" y="497" font-size="20" fill="#c7dae4">A pass requires at least two correct choices in three attempts. Each column is one case.</text>
+</g></svg>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Granite vs. Qwen · AI Upgrade Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#122f3c;font:16px/1.5 system-ui,sans-serif}
+header{color:#fff;background:#102e3b;padding:18px 0 52px}
+.wrap{width:min(1120px,94%);margin:auto}nav,.row,.controls,.links{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{padding-bottom:16px;border-bottom:1px solid #43616f}nav strong{display:flex;align-items:center;gap:10px;font-size:18px}
+.links{gap:20px;font-size:14px}a{color:#09685e;text-underline-offset:4px}header a{color:#c8efe8}a:hover{text-decoration-thickness:2px}
+h1{text-wrap:balance;font:500 clamp(2.05rem,4.6vw,3.6rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:7px 0 10px}p{margin:6px 0}
+header p{max-width:870px;color:#ddeaf0;font-size:1.07rem}
+h2{font-size:1.25rem;margin:0;letter-spacing:-.02em}h3{font-size:1rem;margin:12px 0 5px}
+.eyebrow{font-size:.77rem;color:#0a675f;text-transform:uppercase;letter-spacing:.12em;font-weight:750}
+header .eyebrow{margin-top:22px;color:#93e8d8}.sub,footer{color:#465d68;font-size:.93rem}
+main.wrap{margin-top:-34px}.panel,details{background:#fff;padding:22px 26px;border:1px solid #d7e1e1;border-radius:17px;margin-bottom:16px}
+.controls{gap:7px;justify-content:flex-start}button,select{cursor:pointer;background:white;font:inherit;color:inherit;border:1px solid #acbdc3;padding:9px 14px;border-radius:9px;font-weight:600;font-size:.91rem}
+button:hover{background:#ecf6f6}button[aria-pressed=true]{background:#143a49;color:white;border-color:#143a49}
+:focus-visible{outline:3px solid #8262dc;outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.scorecard{padding:12px 17px;border-radius:12px;margin:15px 0 6px;background:#e1f7f0}
+.scorecard+div{background:#fff0dd}.scorecard label{flex:1;min-width:0}
+.scorecard select{width:100%;padding-left:0;border:0;border-bottom:1px solid #74918e;border-radius:0;background:transparent;font-size:1.02rem;max-width:340px;text-overflow:ellipsis}
+.scorecard b{font:600 1.9rem/1.1 Georgia,serif;white-space:nowrap}
+#changes{font-weight:700;margin:10px 0 12px}#blocks{display:grid;grid-template-columns:repeat(12,1fr);gap:7px}
+#blocks button{font-size:.92rem;border:none;padding:11px 2px;line-height:1.3;color:#132f3c}
+#blocks span{display:block;font-size:.77rem;margin-top:4px;font-weight:550}
+#blocks button[aria-pressed=true],#blocks button:hover{box-shadow:0 0 0 2px #113648, inset 0 0 0 2px white}
+#blocks .loss{background:#91e4d1}#blocks .gain{background:#ffce8d}#blocks .both{background:#d7e6ee}#blocks .neither{background:#e6dfef}
+#blocks+.sub{margin:13px 0 0}#facts{font-size:1.1rem;margin:12px 0}#key{padding:10px 16px;background:#eff6f4;border-left:4px solid #137468}
+#trials>div{padding:15px;background:#f4f7f8;border-radius:12px}#trials{margin:15px 0 0}
+.votes{display:flex;gap:8px;align-items:center;margin:10px 0 6px}.votes b{display:grid;place-items:center;border:1px solid #9db3bd;border-radius:7px;width:34px;height:34px}.votes .correct{background:#12564f;border-color:#12564f;color:white}
+.votes small{font-size:14px;margin-left:6px}.answer{font-size:.93rem}
+summary{cursor:pointer;font-weight:650}details p{max-width:80ch}table{border-collapse:collapse;width:100%;margin:10px 0}th,td{padding:10px 8px;border-bottom:1px solid #d8e2e5;text-align:center}th:first-child{text-align:left}
+footer{padding:6px 0 35px}footer a{font-weight:600}#note{margin-top:14px}
+@media(max-width:940px){#blocks{grid-template-columns:repeat(6,1fr)}.scorecard b{font-size:1.5rem}.scorecard select{font-size:.92rem}.scorecard{padding:10px}.pair{gap:10px}}
+@media(max-width:700px){.wrap{width:94%}.panel,details{padding:15px}.pair{grid-template-columns:1fr;gap:9px}.scorecard{margin:0}.controls{margin-bottom:14px}.controls button{flex:1 0 auto;padding:8px;font-size:.83rem}
+.scorecard select{font-size:.89rem}.scorecard b{font-size:1.3rem}.scorecard .row{gap:6px}.sub{font-size:.86rem}
+#blocks{grid-template-columns:repeat(4,1fr)}nav{gap:8px}.links{gap:14px;font-size:.86rem}h2{font-size:1.11rem}
+table{font-size:.82rem}td,th{padding:8px 3px}header p{font-size:.96rem}.eyebrow{font-size:.69rem}#facts{font-size:1rem}}
+@media(max-width:410px){.scorecard select{font-size:.8rem}.scorecard b{font-size:1.05rem}.scorecard .sub{font-size:.81rem}table{font-size:.74rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<nav><strong><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M0 1h11v11H0zm14 14h11v11H14z" fill="#74e3ce"/><path d="M14 1h11v11H14zM0 15h11v11H0z" fill="#ffc581"/></svg>AI Upgrade Lab</strong>
+<div class="links"><a href="#scores">All scores</a><a id="scripted" href="scripted.html">Scripted demo</a><a href="https://github.com/vladprosper/ai-upgrade-lab">GitHub ↗</a></div></nav>
+<div class="eyebrow">Recorded results · 12 synthetic refunds · 216 replies</div>
+<h1>Which refunds change with a new model?</h1>
+<p>With generic advice, IBM Granite and Qwen each passed 7 of 12 cases. Only three passes overlapped. Try the team checklist, then see which exceptions still need a person.</p>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to explore the cases or <a href="https://github.com/vladprosper/ai-upgrade-lab/blob/main/RESULTS.md">read the results</a>.</noscript>
+<section class="panel" aria-label="Compare recorded replies">
+<div class="controls" id="presets" aria-label="Quick comparisons"></div>
+<div class="pair">
+<div class="scorecard"><div class="row"><label><select id="left" aria-label="First model and prompt"></select></label><b id="first"></b></div><div class="sub" id="one"></div></div>
+<div class="scorecard"><div class="row"><label><select id="right" aria-label="Second model and prompt"></select></label><b id="second"></b></div><div class="sub" id="two"></div></div>
+</div>
+<div id="changes" aria-live="polite"></div>
+<div id="blocks"></div>
+<p class="sub">Select a case to inspect the replies. Each tile shows who passed. A pass requires two or three correct choices in three attempts.</p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="row"><h2 id="case"></h2><button id="next">Next difference →</button></div>
+<p id="facts"></p><div id="key"></div><div class="pair" id="trials"></div>
+<details style="margin:12px 0 0;padding:10px 14px"><summary>See all four choices</summary><ol type="A" id="options"></ol></details>
+</section>
+<details><summary>Read the shared policy and both reminders</summary><div id="policy"></div></details>
+<section class="panel" id="scores">
+<h2>How much did the checklist help?</h2>
+<table><thead><tr><th scope="col">Model</th><th scope="col">Policy only</th><th scope="col">Generic advice</th><th scope="col">Team checklist</th></tr></thead><tbody id="scoresBody"></tbody></table>
+<p>Each model gained three passes over policy alone. Only the blender refund (R11) improved for both. Neither model lost a pass when the checklist was added.</p>
+<p><strong>Granite was consistent.</strong> It made the same choice on all three attempts in 36 of 36 case and prompt combinations. Qwen did so in 29. Granite got the day 30 deadline right nine times out of nine, but it missed all nine attempts on the toaster with unknown shipping costs (R09). So did Qwen.</p>
+</section>
+<footer>Recorded December 20, 2026 · One Mac · Four choices per case · No live model calls
+<p>These hand-written cases test selection among supplied actions. They cannot establish readiness to automate payments or performance on new work.</p>
+<a href="https://github.com/vladprosper/ai-upgrade-lab/blob/main/RESULTS.md">Results and raw replies ↗</a> · <a href="https://github.com/vladprosper/ai-upgrade-lab/blob/main/METHOD.md">How scoring works ↗</a></footer>
+</main>
+<script id="dataset" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {suite,results,comparisons,labels}=JSON.parse($("dataset").textContent);
+function add(parent,tag,text,cls=""){
+  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el;
+}
+if(location.protocol==="file:" && !location.pathname.endsWith("/index.html")){
+  $("scripted").href="https://vladprosper.github.io/ai-upgrade-lab/scripted.html";
+}
+const models={current:"IBM Granite 4.1 3B",candidate:"Qwen3.5 4B"};
+const name=cell=>models[cell.split(".")[0]];
+const promptName=cell=>labels[cell].split(" · ")[1];
+const title=cell=>name(cell)+" · "+promptName(cell);
+const trials=cell=>results.map(r=>r.decisions[cell]);
+const passes=cell=>trials(cell).filter(t=>t.passed).length+" / "+results.length;
+const repeatCount=cell=>trials(cell).filter(t=>new Set(t.answers).size===1).length;
+const keys=["plain","generic","checklist"];
+for(const [role,model] of Object.entries(models)){
+  const tr=add($("scoresBody"),"tr","");add(tr,"th",model).scope="row";
+  for(const arm of keys)add(tr,"td",passes(role+"."+arm));
+}
+for(const [key,label] of [["policy","Shared policy"],["generic","Generic advice"],["checklist","Team checklist"]]){
+  add($("policy"),"h3",label);add($("policy"),"p",suite[key]);
+}
+for(const id of ["left","right"]){
+  for(const cell of Object.keys(labels))add($(id),"option",title(cell)).value=cell;
+  $(id).onchange=()=>render();
+}
+const presets=[
+  ["Policy only","current.plain","candidate.plain"],
+  ["Generic advice","current.generic","candidate.generic"],
+  ["Team checklist","current.checklist","candidate.checklist"],
+  ["Granite before & after","current.plain","current.checklist"],
+  ["Qwen before & after","candidate.plain","candidate.checklist"]
+];
+for(const [text,a,b] of presets){
+  const button=add($("presets"),"button",text);
+  button.onclick=()=>{$("left").value=a;$("right").value=b;render()};
+}
+let selected="R03";
+function render(){
+  const a=$("left").value,b=$("right").value,groups=comparisons[a][b];
+  presets.forEach(([,x,y],i)=>$("presets").children[i].setAttribute("aria-pressed",String(x===a&&y===b)));
+  for(const [cell,score,detail] of [[a,"first","one"],[b,"second","two"]]){
+    $(score).textContent=passes(cell);
+    $(detail).textContent="Same choice on all three tries in "+repeatCount(cell)+" of 12 cases";
+  }
+  const same=name(a)===name(b);
+  const short=c=>name(c)===models.current?"Granite":"Qwen";
+  const names={loss:same?"First only":short(a)+" only",gain:same?"Second only":short(b)+" only",both:"Both",neither:"Neither"};
+  const changes=results.filter(r=>r.decisions[a].passed!==r.decisions[b].passed).map(r=>r.case.id);
+  $("changes").textContent=a===b?"Same model and prompt selected. Choose another to compare.":changes.length+" pass/fail differences · "+groups.both.length+" passed by both · "+groups.neither.length+" missed by both";
+  $("blocks").replaceChildren();
+  const buttons=new Map();
+  for(const {case:c} of results){
+    const kind=Object.keys(groups).find(k=>groups[k].includes(c.id));
+    const btn=add($("blocks"),"button",c.id,kind);
+    add(btn,"span",names[kind]);buttons.set(c.id,btn);btn.onclick=()=>show(c.id);
+  }
+  function show(id){
+    selected=id;
+    for(const [k,btn] of buttons)btn.setAttribute("aria-pressed",String(k===id));
+    const {case:c,decisions}=results.find(r=>r.case.id===id);
+    $("case").textContent=id+" · "+({loss:"Only "+(same?promptName(a):name(a))+" passed",gain:"Only "+(same?promptName(b):name(b))+" passed",both:"Both passed",neither:"Neither passed"})[buttons.get(id).className];
+    $("facts").textContent=c.facts;
+    $("key").textContent="Correct choice "+c.key+" · "+c.reason;
+    $("trials").replaceChildren();
+    for(const cell of [a,b]){
+      const box=add($("trials"),"div",""),d=decisions[cell];
+      add(box,"strong",title(cell));
+      const votes=add(box,"div","","votes");
+      for(const answer of d.answers)add(votes,"b",answer,answer===c.key?"correct":"");
+      add(votes,"small",d.correct+"/3 correct · "+(d.passed?"Pass":"Miss"));
+      for(const choice of new Set(d.answers)){
+        add(box,"p",choice+" · "+c.options["ABCD".indexOf(choice)],"answer");
+      }
+    }
+    $("options").replaceChildren();
+    for(const option of c.options)add($("options"),"li",option);
+    $("next").hidden=changes.length===0;
+    $("next").onclick=()=>show(changes[(changes.indexOf(selected)+1)%changes.length]);
+  }
+  show(selected);
+}
+$("left").value="current.generic";$("right").value="candidate.generic";
+render();
+</script>
+</body>
+</html>

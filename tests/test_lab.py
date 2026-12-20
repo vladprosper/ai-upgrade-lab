@@ -64,7 +64,7 @@ class LabTests(unittest.TestCase):
 
     def test_demo_is_reproducible_and_escaped(self):
         page, _ = lab.report(self.meta, self.rows, True)
-        self.assertEqual(page, (lab.ROOT / "docs/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(page, (lab.ROOT / "docs/scripted.html").read_text(encoding="utf-8"))
         self.rows[0]["answer"] = "</script><b>unexpected"
         page, _ = lab.report(self.meta, self.rows, True)
         self.assertNotIn("</script><b>unexpected", page)
