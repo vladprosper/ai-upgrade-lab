@@ -34,7 +34,9 @@ Open the printed path to `runs/demo.html`. Expect 6, 8 and 9 passes for Current,
 
 ## Compare two installed builds
 
-Use an idle, dedicated local Ollama server with two installed builds that accept chat requests with thinking disabled. Check the exact model tags first. Substitute your own tags below.
+Use an idle, dedicated local Ollama server with two installed builds that accept chat requests with thinking disabled. Check the exact model tags first. Choose two builds you already know run comfortably on your machine, including the 4,096-token context. The tags below illustrate the syntax.
+
+**On a memory-limited Mac**, start with smaller builds. Loading a larger model can exhaust available memory even when you run one model at a time. The runner checks for an idle server but does not monitor memory pressure or swap. Monitor the first run and stop if the machine is under pressure. An interrupted run produces no comparison.
 
 ```sh
 ollama list
