@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="468" viewBox="0 0 1120 468" role="img" aria-labelledby="title desc">
+<title id="title">The same score can hide new errors</title>
+<desc id="desc">Scripted example with a team checklist. Both builds pass nine of twelve cases. Two gains and two losses.</desc>
+<rect width="1120" height="468" rx="24" fill="#112e3b"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#ffffff">
+<text x="44" y="48" font-size="18" font-weight="bold" letter-spacing="2" fill="#8de0d4">AI UPGRADE LAB   /   SYNTHETIC REFUNDS</text>
+<text x="1076" y="48" text-anchor="end" font-size="19" fill="#ffe0a6">Scripted example</text>
+<text x="42" y="113" font-family="Georgia,serif" font-size="48">The same score can hide new errors.</text>
+<text x="44" y="158" font-size="23" fill="#c4d8e2">Two builds, the same checklist and 12 customer decisions.</text>
+<text x="44" y="249" font-size="22">Current</text>
+<text x="1076" y="250" text-anchor="end" font-weight="bold" font-size="28">9 / 12</text>
+<text x="211" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R01</text>
+<rect x="185" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(211 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="275" y="201" text-anchor="middle" font-size="17" fill="#7de0ce">R02</text>
+<rect x="249" y="219" width="52" height="46" rx="9" fill="#112e3b" stroke="#7de0ce" stroke-width="2"/>
+<path transform="translate(275 242)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#7de0ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="339" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R03</text>
+<rect x="313" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(339 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="403" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R04</text>
+<rect x="377" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(403 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="467" y="201" text-anchor="middle" font-size="17" fill="#7de0ce">R05</text>
+<rect x="441" y="219" width="52" height="46" rx="9" fill="#112e3b" stroke="#7de0ce" stroke-width="2"/>
+<path transform="translate(467 242)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#7de0ce" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="531" y="201" text-anchor="middle" font-size="17" fill="#ffc37e">R06</text>
+<rect x="505" y="219" width="52" height="46" rx="9" fill="#ffc37e" stroke="#ffc37e" stroke-width="2"/>
+<path transform="translate(531 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="595" y="201" text-anchor="middle" font-size="17" fill="#ffc37e">R07</text>
+<rect x="569" y="219" width="52" height="46" rx="9" fill="#ffc37e" stroke="#ffc37e" stroke-width="2"/>
+<path transform="translate(595 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="659" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R08</text>
+<rect x="633" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(659 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="723" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R09</text>
+<rect x="697" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(723 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="787" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R10</text>
+<rect x="761" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(787 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="851" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R11</text>
+<rect x="825" y="219" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(851 242)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="915" y="201" text-anchor="middle" font-size="17" fill="#d3e2e9">R12</text>
+<rect x="889" y="219" width="52" height="46" rx="9" fill="#112e3b" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(915 242)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#d3e2e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="44" y="313" font-size="22">Candidate</text>
+<text x="1076" y="314" text-anchor="end" font-weight="bold" font-size="28">9 / 12</text>
+<rect x="185" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(211 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="249" y="283" width="52" height="46" rx="9" fill="#7de0ce" stroke="#7de0ce" stroke-width="2"/>
+<path transform="translate(275 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="313" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(339 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="377" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(403 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="441" y="283" width="52" height="46" rx="9" fill="#7de0ce" stroke="#7de0ce" stroke-width="2"/>
+<path transform="translate(467 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="505" y="283" width="52" height="46" rx="9" fill="#112e3b" stroke="#ffc37e" stroke-width="2"/>
+<path transform="translate(531 306)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#ffc37e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="569" y="283" width="52" height="46" rx="9" fill="#112e3b" stroke="#ffc37e" stroke-width="2"/>
+<path transform="translate(595 306)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#ffc37e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="633" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(659 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="697" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(723 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="761" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(787 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="825" y="283" width="52" height="46" rx="9" fill="#d3e2e9" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(851 306)" d="M-10 0 l7 7 13 -15" stroke="#112e3b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="889" y="283" width="52" height="46" rx="9" fill="#112e3b" stroke="#d3e2e9" stroke-width="2"/>
+<path transform="translate(915 306)" d="M-7 -7 l14 14 M-7 7 l14 -14" stroke="#d3e2e9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M44 361H1076" stroke="#486571"/>
+<text x="44" y="422" fill="#7de0ce" font-size="24"><tspan font-weight="bold">2 gained</tspan> · R02, R05</text>
+<text x="380" y="422" fill="#ffc37e" font-size="24"><tspan font-weight="bold">2 lost</tspan> · R06, R07</text>
+<text x="1076" y="422" text-anchor="end" font-size="23">7 both pass · 1 both miss</text></g></svg>

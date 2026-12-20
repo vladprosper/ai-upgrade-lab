@@ -1,0 +1,18 @@
+{
+  "description": "Each three-letter string is a scripted set of replies, one letter per attempt. These are fictional decisions.",
+  "columns": ["current.plain", "current.generic", "current.checklist", "candidate.plain", "candidate.generic", "candidate.checklist"],
+  "replies": {
+    "R01": ["AAA", "AAA", "AAA", "AAA", "AAA", "AAA"],
+    "R02": ["BAB", "BBC", "BCB", "CCC", "CCC", "CCC"],
+    "R03": ["ACA", "BAB", "BBB", "ABB", "BBB", "BBB"],
+    "R04": ["ADD", "DDD", "DDD", "DDD", "DDD", "DDD"],
+    "R05": ["BBB", "BCB", "BBC", "CBC", "CCC", "CCC"],
+    "R06": ["BDB", "BBB", "BBB", "BBB", "BBB", "DBD"],
+    "R07": ["AAD", "ADA", "DAD", "AAA", "ADD", "AAD"],
+    "R08": ["AAB", "AAA", "AAA", "AAA", "AAA", "AAA"],
+    "R09": ["BAA", "BAB", "BBA", "AAB", "BAA", "BAB"],
+    "R10": ["AAA", "AAA", "AAA", "BBB", "BBA", "ABA"],
+    "R11": ["DAD", "DDD", "DDD", "DDD", "DDD", "DDD"],
+    "R12": ["BBC", "BBC", "BCB", "BCB", "CCB", "BBC"]
+  }
+}

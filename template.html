@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AI Upgrade Lab · Decision review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#182f3c;font:16px/1.5 system-ui,sans-serif}
+main,nav{max-width:1100px;margin:auto;padding:0 24px}header{background:#112e3b;color:white}
+nav,.line{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{padding-block:18px;font-weight:700}nav span{font-size:14px;color:#ffe0a6}
+h1{font:500 clamp(2rem,4.6vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.04em;margin:10px 0}
+h2{font-size:1.2rem;margin:0}p{margin:8px 0}small,.sub{color:#486170;font-size:.92rem}
+.kicker{font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#156860;margin-top:30px}
+.panel,details{background:white;border:1px solid #d9e0dc;border-radius:16px;padding:22px;margin:18px 0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+button,select{font:inherit;color:inherit;border:1px solid #a9b9bc;border-radius:9px;background:white;padding:9px 12px;cursor:pointer}
+select{display:block;width:100%;margin-top:6px;font-weight:600}label{font-weight:600;font-size:.95rem}
+button:hover,button[aria-pressed=true]{box-shadow:0 0 0 2px #112e3b}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #715ade;outline-offset:4px}
+strong.score{font:500 2.1rem Georgia,serif;display:block;margin-top:9px}
+#blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:8px;margin:20px 0 12px}
+#blocks button{font-size:14px;font-weight:750;padding:10px 4px;border:0}#blocks span{display:block;font-size:.8rem;font-weight:550}
+.gain{background:#096c68;color:white}.loss{background:#ffd39b;color:#623309}.both{background:#dce9ef}.neither{background:#e4def0}
+#legend{display:flex;gap:10px;flex-wrap:wrap}#legend span{padding:4px 10px;border-radius:6px;font-size:.87rem;font-weight:600}
+#answers>div{background:#f1f5f6;border-radius:10px;padding:14px}#answers p{font-size:.95rem;white-space:pre-wrap;overflow-wrap:anywhere}
+#reason{border-left:4px solid #087470;padding:6px 12px;background:#ecf6f4;margin:16px 0}
+summary{cursor:pointer;font-weight:700}ol{padding-left:24px}li{margin:6px 0}footer{padding:0 0 32px}
+@media(max-width:650px){main,nav{padding-inline:14px}.panel,details{padding:15px}.pair{grid-template-columns:1fr;gap:12px}.score{display:inline}#blocks{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header><nav>AI Upgrade Lab <span id="source"></span></nav></header>
+<main>
+<div class="kicker" id="title"></div>
+<h1>Which decisions changed?</h1>
+<p id="intro"></p>
+<noscript>This interactive report needs JavaScript. Use the terminal for totals.</noscript>
+<section class="panel">
+<div class="pair">
+<label>Before<select id="left"></select><strong class="score" id="before"></strong><small id="old"></small></label>
+<label>After<select id="right"></select><strong class="score" id="after"></strong><small id="new"></small></label>
+</div>
+<div id="blocks"></div><div id="legend" aria-live="polite"></div>
+<p class="sub">Select a case to see its evidence. A pass requires at least two correct replies out of three.</p>
+</section>
+<section class="panel" aria-live="polite">
+<div class="line"><h2 id="case"></h2><button id="next">Next changed case →</button></div>
+<p id="facts"></p><div id="reason"></div><div class="pair" id="answers"></div>
+<ol type="A" id="options"></ol></section>
+<details><summary>Read the policy and both reminders</summary><div id="policy"></div></details>
+<footer class="sub">This exercise measures selection among four supplied actions and reasons. A small example cannot establish general model quality or readiness to issue refunds.</footer>
+</main>
+<script id="dataset" type="application/json">/*DATA*/</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("dataset").textContent);
+const {suite,results,labels,models,scripted}=data;
+const names={gain:"Gained",loss:"Lost",both:"Both pass",neither:"Both miss"};
+const add=(parent,tag,text,cls="")=>{
+  const node=document.createElement(tag); node.textContent=text; node.className=cls;
+  parent.append(node); return node;
+};
+$("title").textContent=suite.title+" · "+results.length+" cases";
+$("source").textContent=scripted?"Scripted example · No model calls":"Recorded replies · Local capture";
+$("intro").textContent=scripted?"These fictional answers show how identical scores can hide new errors. Try comparing generic advice with the team checklist on the same build.":"Current = "+models.current.tag+"  /  Candidate = "+models.candidate.tag+". Compare the same cases under different prompts or models.";
+for(const [id,title] of [["policy","Shared policy"],["generic","Generic advice"],["checklist","Team checklist"]]){
+  add($("policy"),"h3",title);add($("policy"),"p",suite[id]);
+}
+for(const side of ["left","right"]){
+  for(const [value,label] of Object.entries(labels))add($(side),"option",label).value=value;
+  $(side).onchange=render;
+}
+$("left").value="current.checklist";$("right").value="candidate.checklist";
+function render(){
+  const left=$("left").value,right=$("right").value;
+  const groups=data.comparisons[left][right];
+  const changed=[...groups.gain,...groups.loss];
+  for(const [cell,count,hint] of [[left,"before","old"],[right,"after","new"]]){
+    const trials=results.map(r=>r.decisions[cell]);
+    $(count).textContent=trials.filter(t=>t.passed).length+" / "+results.length+" passed";
+    $(hint).textContent=trials.reduce((sum,t)=>sum+t.invalid,0)+" invalid replies in "+trials.length*data.repeats+" attempts";
+  }
+  $("blocks").replaceChildren();$("legend").replaceChildren();
+  for(const [key,ids] of Object.entries(groups))add($("legend"),"span",ids.length+" "+names[key].toLowerCase(),key);
+  const buttons=new Map();
+  for(const item of results){
+    const id=item.case.id;
+    const kind=Object.keys(groups).find(k=>groups[k].includes(id));
+    const button=add($("blocks"),"button",id,kind);
+    add(button,"span",names[kind]);buttons.set(id,button);
+    button.onclick=()=>show(id);
+  }
+  function show(id){
+    for(const [key,button] of buttons)button.setAttribute("aria-pressed",String(key===id));
+    const {case:c,decisions}=results.find(item=>item.case.id===id);
+    $("case").textContent=id+" · "+names[buttons.get(id).className];
+    $("facts").textContent=c.facts;
+    $("reason").textContent="Correct choice "+c.key+" · "+c.reason;
+    $("options").replaceChildren();
+    for(const option of c.options)add($("options"),"li",option);
+    $("answers").replaceChildren();
+    for(const cell of [left,right]){
+      const d=decisions[cell],box=add($("answers"),"div","");
+      add(box,"strong",labels[cell]);add(box,"p",d.correct+"/3 correct · "+(d.passed?"Pass":"Miss"));
+      add(box,"p",d.answers.map(a=>JSON.stringify(a)).join("  ·  "));
+    }
+    $("next").hidden=changed.length===0;
+    $("next").onclick=()=>show(changed[(changed.indexOf(id)+1)%changed.length]);
+  }
+  show(changed[0]||results[0].case.id);
+}
+render();
+</script>
+</html>
