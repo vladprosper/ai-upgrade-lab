@@ -23,6 +23,8 @@ Select **Granite before & after**, then **Qwen before & after**. The checklist a
 
 Each case offers four actions with reasons. A pass requires at least two correct replies in three tries. The 216 recorded replies come from two specific builds on one Mac. The cases and reminders were written together. This exercise cannot show that corrections transfer to unfamiliar work or predict how a future model will behave.
 
+**Would the checklist help on new work?** In a separate working paper on Zenodo, [*Do AI Corrections Transfer?*](https://doi.org/10.5281/zenodo.25528292), I tested eight reminders on 40 new problems. Compared with ordinary instructions, the reminders gave Qwen3.5 4B one more full pass and three fewer correct decisions. The 12 refunds here illustrate a different question. Which cases change when I switch models?
+
 ## Choose a starting point
 
 | I want to… | Start here |
