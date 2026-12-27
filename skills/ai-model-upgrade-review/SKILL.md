@@ -5,13 +5,15 @@ description: Compare a current AI model with a proposed replacement on the same 
 
 # AI Model Upgrade Review
 
-A model change can alter who gets paid, approved, denied or sent for human review even when the written policy and aggregate score stay the same. Treat replacement as a business change. This procedure is based on Vladimir Stojanovski's AI Upgrade Lab, an independent synthetic experiment.
+Use this skill to review a proposed change to an AI system already used for a business workflow. In a refund operation, for example, switching models can introduce incorrect payments or make legitimate customers wait longer, even if the new model scores as well as the old one. The skill draws on Vladimir Stojanovski's AI Upgrade Lab, which compared two local models on fictional refund cases.
+
+You need the current workflow and policy, the current and proposed model builds or prompt versions, and representative cases. If no test has been run, return a comparison plan, cases and separate answer key. If you have replies, show the decisions that would change and whether any new error would prevent rollout. A completed evaluation can support a recommendation; approval and deployment remain separate decisions.
 
 ## Specify the change
 
 Identify the actual business workflow and owners, the current and candidate model builds, their prompts, tools and policy versions, and the decisions the model may make or only recommend. Separate proposed model replacement from a policy, prompt, tool or access change. Freeze one variable for a matched comparison when estimating its effect.
 
-Agree with the business owner on errors that would stop an upgrade before seeing results. Include incorrect actions, missed legitimate actions, unnecessary holds and missing evidence. Document deadlines, who resolves exceptions, and the exact human or system authority needed. Do not invent acceptance thresholds or infer approval to deploy.
+Set the conditions for rejecting the upgrade with the business owner before seeing the replies. A duplicate payment, for example, might block deployment, while an unnecessary review might be tolerable if resolved within the customer's deadline. Record who can investigate and resolve each kind of exception, who can authorize any actual payment or change, and the deadlines. Do not invent acceptance thresholds or infer approval to deploy.
 
 ## Design and compare
 
@@ -23,7 +25,7 @@ For supplied replies, preserve exact model output, conditions, case identifier a
 
 For a discrete, four-choice decision protocol such as AI Upgrade Lab, a case passes if at least two of three independent trials give its correct single-letter answer; surrounding whitespace/case may be normalized. Treat unsupported or malformed answers as invalid rather than silently repairing them. This protocol does not measure free-form reasoning or real action execution. For a different protocol, define its rubric explicitly before applying it. Record each model's decisions, all raw replies, invalids, pass/fail by case, and repeatability separately.
 
-## Report changes, not just totals
+## Compare individual decisions
 
 For each fixed prompt compare current vs candidate:
 
@@ -34,15 +36,15 @@ For each fixed prompt compare current vs candidate:
 | Both pass | Neither loses qualification on this case |
 | Both fail | Both require attention; the underlying mistakes can differ |
 
-Report gains, losses, both-pass and both-fail counts with denominators, and separate any material change hidden within the same pass/fail category. A net gain can still conceal a blocking loss. Categorize each material change (wrong approval, wrong denial, unnecessary hold, missed review, wrong amount or missing evidence); describe the customer or business effect and who handles it. Show raw examples and distinguish decision changes from parser or rubric changes. Do not combine unequal or incomplete denominators or treat repeated replies from one case as independent customer cases.
+Count the cases in each group. Include the total eligible cases and the number actually compared. Review the original decisions even when both models fail or both pass, since their explanations or effects can differ. A gain on one case does not cancel a newly introduced error that blocks rollout. Categorize each material change (wrong approval, wrong denial, unnecessary hold, missed review, wrong amount or missing evidence); describe the customer or business effect and who handles it. Show raw examples and distinguish decision changes from parser or rubric changes. Do not combine unequal or incomplete denominators or treat repeated replies from one case as independent customer cases.
 
-## Operational readiness
+## Rehearse the change before enabling it
 
-Before recommending a limited trial, suggest a shadow comparison on appropriate, representative real requests, with no business actions on either model's suggestions. Establish how the business team would find and resolve newly introduced mistakes using its normal records, not an evaluator's secret case list. In a synthetic rehearsal deliberately reproduce wrong approvals, legitimate requests wrongly denied and held requests; check each through the process that can actually see it.
+Recommend a shadow comparison on representative, authorized real requests before a limited trial. A shadow comparison means both models process the same incoming requests while the existing procedures determine what actually happens; neither test recommendation triggers a business action. Establish how the business team would find and resolve newly introduced mistakes using its normal records, not an evaluator's secret case list. In a synthetic rehearsal deliberately reproduce wrong approvals, legitimate requests wrongly denied and held requests; check each through the process that can actually see it.
 
 For example, a report listing open disputes might omit a legitimate refund put on hold because the original dispute is already closed. A hold report must include holds regardless of the original dispute's status. An audit of payments made cannot detect a valid payment never made. If the team cannot account for the exceptions, record the gap and a required correction rather than treating the model score as reassurance.
 
-Propose a bounded live-trial plan only, including business-owner authorization, limited authority, deadline and stopping criteria, rollback owner and version, case-level reconciliation after rollback, and verification that affected people are no longer waiting. Stopping the model is not the same as reversing its effects. Never switch models, alter policy permissions, release funds, trigger a rollback or contact customers without specific authority and appropriate independent checks.
+In the proposed live-trial plan, specify who authorizes the trial, the limited actions allowed, which error or missed deadline stops it, who restores the previous version, and how the team reconciles every affected case. Restoring the earlier model only changes future decisions. The team still has to check the effect on existing claims. Never switch models, alter policy permissions, release funds, trigger a rollback or contact customers without specific authority and appropriate independent checks.
 
 ## Worked synthetic comparison
 
@@ -52,7 +54,15 @@ Suppose both models answer four independently reviewed cases; majority pass is t
 - Ordinary eligible refund: both pass.
 - Verified defect, shipping unknown: both fail, but current underpays and candidate wrongly denies.
 
-Both total 2/4; the duplicate-refund loss and wrong denial merit separate reviews. The result does not justify switching. Inspect the two different failure modes even though the score is unchanged. Design an independent shadow sample and exception-reconciliation test.
+Both total 2/4. The candidate gained one case but would introduce a duplicate-payment risk. Both missed the defect case for different reasons. A review could use the following output format:
+
+| Case | Current → candidate | Business consequence | Release disposition |
+| --- | --- | --- | --- |
+| Duplicate refund | PASS → FAIL | Possible second payment | Block if duplicate payments are disallowed |
+| Missing delivery date | FAIL → PASS | Avoid premature claim decision | Improvement, confirm with new cases |
+| Defect, shipping unknown | FAIL → FAIL | Underpayment vs wrongful denial | Resolve missing data path and both errors |
+
+These sample rows are invented, not the recorded experiment. They do not justify switching until the business owner has confirmed the rules and the team can detect and resolve the mistakes.
 
 ## Research and reproduction
 
