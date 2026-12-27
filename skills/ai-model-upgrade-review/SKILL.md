@@ -9,9 +9,15 @@ Use this skill to review a proposed change to an AI system already used for a bu
 
 You need the current workflow and policy, the current and proposed model builds or prompt versions, and representative cases. If no test has been run, return a comparison plan, cases and separate answer key. If you have replies, show the decisions that would change and whether any new error would prevent rollout. A completed evaluation can support a recommendation; approval and deployment remain separate decisions.
 
+## Try it with one prompt
+
+> We use a model to recommend refunds. Compare these two models' recorded replies against the same policy, show which cases improve and regress, and flag any newly wrong decisions that would block the switch.
+
+Expected output: A case-by-case comparison, evidence of the business effects, potential blockers, and a proposal for a shadow comparison and rollback rehearsal. No model calls are needed for this example.
+
 ## Specify the change
 
-Identify the actual business workflow and owners, the current and candidate model builds, their prompts, tools and policy versions, and the decisions the model may make or only recommend. Separate proposed model replacement from a policy, prompt, tool or access change. Freeze one variable for a matched comparison when estimating its effect.
+Identify the actual business workflow and owners, the current and candidate model builds, their prompts, tools and policy versions, and the decisions the model may make or only recommend. Separate proposed model replacement from a policy, prompt, tool or access change. To isolate the effect of replacing a model, change only the model. Give both versions the same cases, prompt, tools, policy and settings. If testing a prompt change, keep the model fixed. When several things change at once, report the combined effect instead of attributing it to one change.
 
 Set the conditions for rejecting the upgrade with the business owner before seeing the replies. A duplicate payment, for example, might block deployment, while an unnecessary review might be tolerable if resolved within the customer's deadline. Record who can investigate and resolve each kind of exception, who can authorize any actual payment or change, and the deadlines. Do not invent acceptance thresholds or infer approval to deploy.
 
