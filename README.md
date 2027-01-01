@@ -1,29 +1,36 @@
 # AI Upgrade Lab
 
-**Which decisions could go wrong when you switch AI models?** Compare two builds case by case and test whether your team’s checklist prevents new mistakes.
+An AI model can match the one it replaces and still introduce new refund errors. I gave IBM Granite 4.1 3B and Qwen3.5 4B the same 12 fictional refund cases. With the same generic advice, **both passed 7/12**. Switching from Granite to Qwen would change eight case outcomes in this test: four failures become passes and four passes become failures. A case passes when at least two of three replies are correct.
 
-I gave IBM Granite 4.1 3B and Qwen3.5 4B the same 12 synthetic refund cases. With the same generic advice, **both scored 7/12**. Switching from Granite to Qwen would have fixed four cases and broken four others.
+This lab lets you compare the decisions and inspect the effect of a team checklist. Explore the recorded exercise without installing a model or making new model calls.
 
 [**Explore the recorded comparison →**](https://vladprosper.github.io/ai-upgrade-lab/) · [Read the results](RESULTS.md) · [Download the offline kit](https://github.com/vladprosper/ai-upgrade-lab/archive/refs/heads/main.zip)
 
 [![With generic advice, Granite alone passed R03, R07, R10 and R11. Qwen alone passed R02, R06, R08 and R12. Three cases passed on both and one on neither.](examples/recorded.svg)](https://vladprosper.github.io/ai-upgrade-lab/)
 
-## Would you refund the keyboard?
+## Two refund decisions that change
 
-The customer ordered a $44 keyboard 39 days ago. It arrived 30 days ago. The policy counts from delivery and includes day 30.
+For an ordinary return, the policy allows a refund of the unused item within 30 days of delivery, including day 30. If the delivery date is missing, the reviewer must hold the request until eligibility can be checked.
 
-**Granite chose the correct $44 refund on all nine attempts** across three prompts. Qwen picked the correct option three times out of nine, once per prompt. In the [dashboard](https://vladprosper.github.io/ai-upgrade-lab/), start with **R03**. Then select **R08** to see the reverse. Qwen correctly put the refund on hold because the delivery date was missing.
+| Fictional claim | Correct action | Granite | Qwen |
+| --- | --- | --- | --- |
+| $44 unused keyboard; ordered 39 days ago, delivered 30 days ago (R03) | Refund $44 | 3/3 correct | 1/3 correct |
+| A $115 unused coat with no delivery date (R08) | Hold for the missing date | 0/3 correct | 3/3 correct |
+
+Under the same generic advice, Qwen correctly holds the coat refund while Granite recommends paying $115 without confirming eligibility. On the keyboard, Qwen misses a legitimate refund in two of three attempts. The returns team needs to know whether existing controls would catch both errors.
+
+Open the [recorded comparison](https://vladprosper.github.io/ai-upgrade-lab/) and select **R03**, then **R08**. On **R09**, both models fail: Granite recommends refunding the defective toaster without its shipping charge, while Qwen denies the claim altogether. The policy calls for a hold until the missing shipping amount is known.
+
+## Does a checklist change the comparison?
 
 | Recorded passes | Policy only | Generic advice | Team checklist |
 | --- | ---: | ---: | ---: |
 | IBM Granite 4.1 3B | 6/12 | 7/12 | **9/12** |
 | Qwen3.5 4B | 7/12 | 7/12 | **10/12** |
 
-Select **Granite before & after**, then **Qwen before & after**. The checklist added three passes for each model over the policy alone. Only one improvement overlapped. For your own rollout, decide which errors would block the switch before comparing totals.
+Select **Granite before & after**, then **Qwen before & after**. Compared with policy alone, the checklist added three passes for each model, but only one of the improved cases overlapped. For a real rollout, identify errors that would block an upgrade before comparing totals.
 
-Each case offers four actions with reasons. A pass requires at least two correct replies in three tries. The 216 recorded replies come from two specific builds on one Mac. The cases and reminders were written together. This exercise cannot show that corrections transfer to unfamiliar work or predict how a future model will behave.
-
-**Would the checklist help on new work?** In a separate working paper on Zenodo, [*Do AI Corrections Transfer?*](https://doi.org/10.5281/zenodo.25528292), I tested eight reminders on 40 new problems. Compared with ordinary instructions, the reminders gave Qwen3.5 4B one more full pass and three fewer correct decisions. The 12 refunds here illustrate a different question. Which cases change when I switch models?
+Each fictional case offers four actions with reasons. The 216 replies come from two specific builds on one Mac. Because the cases and reminders were written together, the results do not establish whether the checklist helps on unfamiliar work. The exercise tests recognition among alternatives, not free-form reasoning, real refund execution or readiness for deployment.
 
 ## Choose a starting point
 
@@ -46,7 +53,7 @@ python3 lab.py recorded
 python3 -m unittest discover -s tests -v
 ```
 
-Open `runs/recorded.html`. Expect the six counts in the table above and zero invalid responses. Use `python3 lab.py demo` for the separate scripted example. [Reproduction details and troubleshooting](RESULTS.md#reproduce-the-comparison)
+Open `runs/recorded.html`. Expect Granite 6/12, 7/12 and 9/12, followed by Qwen 7/12, 7/12 and 10/12, with zero invalid responses. Use `python3 lab.py demo` for the separate scripted example. [Reproduction details and troubleshooting](RESULTS.md#reproduce-the-comparison)
 
 ## Compare two installed builds
 
@@ -69,6 +76,10 @@ Open `runs/first/report.html`. Running `python3 lab.py runs/first` again rescore
 ## Adapt the exercise
 
 Copy [refunds.json](refunds.json) into a private directory, write your own synthetic decisions and pass the copy to `capture.py` with `--suite path/to/suite.json`. Have a second reader check each key against the shared policy. Include cases where a familiar correction would be wrong. Decide which errors would block an upgrade before examining the results.
+
+## Related research
+
+[Do AI Corrections Transfer?](https://doi.org/10.5281/zenodo.25528292) is a separate working paper that tests whether reminders developed from prior problems help on fresh tasks. It addresses a different question from this lab, which compares decisions that change between builds on the same cases.
 
 [Method, limits and file formats](METHOD.md) · [Local AI Benchmark](https://github.com/vladprosper/local-ai-benchmark) · [MIT license](LICENSE)
 
